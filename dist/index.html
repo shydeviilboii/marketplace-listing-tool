@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>DEVELXP — Private Desk</title>
+<link rel="stylesheet" href="style.css?v=26">
+<script src="workbook.js?v=13" defer></script>
+<script src="form.js?v=23" defer></script>
+<script src="desk.js?v=23" defer></script>
+<script src="fees.js?v=10" defer></script>
+<script src="import.js?v=24" defer></script>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="#">DEVELXP<span>PRIVATE DESK</span></a>
+  <nav aria-label="도구 메뉴"><a href="#registration">WORKSPACE <span>상품 등록</span></a><a href="#fees">SETTLEMENT <span>수수료 계산기</span></a><a href="#setup">BOOKMARK <span>Safari 설정</span></a></nav>
+  <span class="private-label">PERSONAL EDITION</span>
+</header>
+<main>
+  <section class="intro">
+    <div class="intro-meta"><span>PERSONAL RESALE SYSTEM</span><span>SEOUL, KR</span></div>
+    <div class="intro-title"><h1>DEVELXP<span>PRIVATE DESK</span></h1><p class="intro-copy">상품을 정리하고<br>다음 소유자를 준비하는 공간</p></div>
+    <div class="intro-foot"><span>IMPORT / LIST / MANAGE</span><span>BUNJANG · JOONGNA · FRUITS · DAANGN</span></div>
+  </section>
+  <div class="section-heading"><h2>WORKSPACE</h2><p>등록 준비와 판매 관리</p></div>
+  <div class="grid" id="registration">
+<div class="input-stack">      <details class="card direct" open>
+        <summary><span class="eyebrow">IMPORT A PIECE</span>상품 링크로 가져오기</summary>
+        <p class="muted">기존 판매글과 사진을 가져와 다른 마켓에 옮겨요. 항목명이 있는 글은 직접 입력칸에 나눠 넣고 양식을 복원해요.</p>
+        <form id="source-form">
+          <label for="source-url">번개장터·중고나라·후루츠 상품 링크</label>
+          <input id="source-url" type="url" required placeholder="https://" autocomplete="off">
+          <button class="primary" type="submit">링크 가져오기</button>
+          <button class="soft" id="source-reset" type="button">새로고침</button>
+          <a id="source-open" class="soft" target="_blank" rel="noopener noreferrer" hidden>상품 페이지 열기</a>
+        </form>
+        <p id="link-status" role="status" aria-live="polite"></p>
+        <details>
+          <summary>상품 페이지에서 가져오기</summary>
+          <ol>
+            <li>아래 코드를 복사하고 Safari 북마크의 주소에 넣어 <strong>상품 가져오기</strong>로 저장하세요.</li>
+            <li>상품 페이지가 다 열린 뒤 해당 북마크를 실행하세요. 기존 북마크는 주소를 새 코드로 갱신해 주세요.</li>
+            <li>가져온 설명과 줄바꿈을 확인하세요. 잘못 읽었다면 <strong>설명 영역 선택</strong>으로 본문을 누르세요. <strong>가져온 코드 복사</strong>를 눌러 아래에 붙여넣으세요.</li>
+          </ol>
+          <button class="soft" id="source-bookmark" type="button">가져오기 북마크 코드 복사</button>
+          <p id="source-bookmark-status" role="status"></p>
+          <label for="source-code">가져온 코드</label>
+          <textarea id="source-code" rows="3" spellcheck="false"></textarea>
+          <button class="primary" id="source-code-import" type="button">입력칸에 가져오기</button>
+        </details>
+        <section id="link-photo-section" hidden>
+          <h3>상품 사진</h3>
+          <p class="muted">JPG·PNG 준비 후 공유창의 이미지 저장을 선택하면 사진 앱에 저장돼요. JPG는 투명한 부분을 흰색으로 채워요.</p>
+          <div id="link-photos"></div>
+        </section>
+      </details>
+      <details class="card direct" open>
+        <summary><span class="eyebrow">CREATE A LISTING</span>상품 직접 입력</summary>
+        <form id="direct-form">
+          <label class="description-mode"><input id="original-mode" type="checkbox"> 설명 원문 사용</label>
+          <label id="original-description-field" hidden>설명 원문<textarea name="설명 원문" rows="9"></textarea></label>
+          <div class="direct-fields">
+            <label class="wide">상품명 (필수)<input name="상품명" type="text" required></label>
+            <label>기본 가격 (필수)<input name="가격" type="text" inputmode="numeric" placeholder="85000" required></label>
+            <label class="template-field">브랜드/모델명<input name="브랜드/모델명" type="text"></label>
+            <label class="template-field">사이즈<input name="사이즈" type="text"></label>
+            <label class="template-field">색상<input name="색상" type="text"></label>
+            <label class="template-field">상태<input name="상태" type="text"></label>
+            <label class="template-field">거래 방법<input name="거래 방법" type="text" placeholder="예: 택배 거래"></label>
+            <label class="wide template-field">특이사항<textarea name="특이사항" rows="3"></textarea></label>
+          </div>
+          <details class="direct-prices">
+            <summary>마켓별 가격 설정</summary>
+            <p class="muted">빈칸에는 기본 가격이 적용돼요.</p>
+            <div class="direct-fields">
+              <label>번개장터 가격<input name="번개장터 가격" type="text" inputmode="numeric"></label>
+              <label>중고나라 가격<input name="중고나라 가격" type="text" inputmode="numeric"></label>
+              <label>후루츠 가격<input name="후루츠 가격" type="text" inputmode="numeric"></label>
+              <label>당근 가격<input name="당근 가격" type="text" inputmode="numeric"></label>
+            </div>
+          </details>
+          <button class="primary" type="submit">판매글 만들기</button>
+          <p id="direct-message" role="status" aria-live="polite"></p>
+        </form>
+        <div id="direct-product"></div>
+      </details>
+      <details class="card sheet-import">
+        <summary>엑셀·시트로 가져오기</summary>
+        <p class="muted">한 행에 상품 한 개를 입력해 주세요.</p>
+        <label for="upload" class="upload"><strong>엑셀·CSV 파일 선택</strong><span>.xlsx 또는 .csv</span><input type="file" id="upload" accept=".xlsx,.csv"></label>
+        <div class="actions"><a class="soft" href="market-template.xlsx?v=10" download>엑셀 양식 받기</a><button id="sample" class="soft">예시 불러오기</button></div>
+        <details>
+          <summary>Google Sheets 셀 붙여넣기</summary>
+          <p class="muted">첫 줄의 열 제목을 포함해 복사하세요. 비공개 시트도 사용할 수 있어요.</p>
+          <label for="paste" class="sr">복사한 셀</label><textarea id="paste" rows="4" placeholder="상품번호   상품명   가격 …"></textarea>
+          <button class="primary" id="parse">붙여넣은 상품 가져오기</button>
+        </details>
+        <div id="message" role="status" aria-live="polite"></div>
+        <ul id="errors" hidden></ul>
+      </details>
+</div>    <section class="card queue">
+      <div class="heading"><h2><span class="eyebrow">YOUR COLLECTION</span>상품·판매 상태 관리</h2><span id="count">0개</span></div>
+      <p id="empty" class="muted">가져온 상품이 여기에 표시돼요.</p>
+      <p class="muted">이 브라우저에 목록과 상태를 저장해요. 각 마켓의 실제 판매 상태는 직접 변경해 주세요.</p>
+      <div class="actions"><button class="soft" id="select-all-products">전체 선택</button><button class="soft" id="deselect-products">선택 해제</button><span id="selection-count">0개 선택</span></div>
+      <form id="discount-form" class="discount-tools">
+        <label>인하 방식<select id="discount-kind"><option value="percent">비율 (%)</option><option value="amount">금액 (원)</option></select></label>
+        <label>인하 폭<input id="discount-amount" type="number" min="0.01" step="any" value="5" required></label>
+        <button class="primary" type="submit">가격 인하 미리보기</button><button class="soft" id="undo-discount" type="button" disabled>직전 인하 되돌리기</button>
+      </form><p id="discount-message" role="status"></p>
+      <div id="products"></div>
+    </section>
+  </div>
+  <section class="card fees" id="fees" aria-labelledby="fees-title">
+    <h2 id="fees-title">판매 수수료 계산기</h2>
+    <p class="muted">각 마켓의 판매가를 입력하면 판매 수수료와 예상 정산액이 나와요.</p>
+    <div class="fees-grid">
+      <section class="fee-market" data-market="bunjang" aria-labelledby="fee-bunjang-title">
+        <h3 id="fee-bunjang-title">번개장터</h3>
+        <p class="muted">일반상점 계좌 정산 · 6%</p>
+        <label for="fee-bunjang-price">번개장터 판매가</label>
+        <div class="fee-input"><input id="fee-bunjang-price" type="text" inputmode="numeric" placeholder="100,000" aria-describedby="fee-bunjang-error"><span aria-hidden="true">원</span></div>
+        <p id="fee-bunjang-error" class="fee-error" role="status"></p>
+        <dl aria-live="polite">
+          <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          <div class="fee-net"><dt>예상 정산액</dt><dd data-net>—</dd></div>
+        </dl>
+      </section>
+      <section class="fee-market" data-market="joongna" aria-labelledby="fee-joongna-title">
+        <h3 id="fee-joongna-title">중고나라</h3>
+        <p class="muted">안심결제 · 2만 원 이하 0%, 초과 2.5%</p>
+        <label for="fee-joongna-price">중고나라 판매가</label>
+        <div class="fee-input"><input id="fee-joongna-price" type="text" inputmode="numeric" placeholder="100,000" aria-describedby="fee-joongna-error"><span aria-hidden="true">원</span></div>
+        <p id="fee-joongna-error" class="fee-error" role="status"></p>
+        <dl aria-live="polite">
+          <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          <div class="fee-net"><dt>예상 정산액</dt><dd data-net>—</dd></div>
+        </dl>
+      </section>
+      <section class="fee-market" data-market="fruits" aria-labelledby="fee-fruits-title">
+        <h3 id="fee-fruits-title">후루츠패밀리</h3>
+        <p class="muted">거래 수수료 3.85%</p>
+        <label for="fee-fruits-price">후루츠 판매가</label>
+        <div class="fee-input"><input id="fee-fruits-price" type="text" inputmode="numeric" placeholder="100,000" aria-describedby="fee-fruits-error"><span aria-hidden="true">원</span></div>
+        <p id="fee-fruits-error" class="fee-error" role="status"></p>
+        <dl aria-live="polite">
+          <div><dt>거래 수수료</dt><dd data-fee>—</dd></div>
+          <div class="fee-net"><dt>예상 정산액</dt><dd data-net>—</dd></div>
+        </dl>
+      </section>
+      <section class="fee-market" data-market="daangn" aria-labelledby="fee-daangn-title">
+        <h3 id="fee-daangn-title">당근</h3>
+        <p class="muted">판매자 수수료 0%</p>
+        <label for="fee-daangn-price">당근 판매가</label>
+        <div class="fee-input"><input id="fee-daangn-price" type="text" inputmode="numeric" placeholder="100,000" aria-describedby="fee-daangn-error"><span aria-hidden="true">원</span></div>
+        <p id="fee-daangn-error" class="fee-error" role="status"></p>
+        <dl aria-live="polite">
+          <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          <div class="fee-net"><dt>예상 정산액</dt><dd data-net>—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="fee-payer">
+      <label for="fee-fruits-payer">후루츠 수수료 부담</label>
+      <select id="fee-fruits-payer" aria-describedby="fee-fruits-payer-note">
+        <option value="seller">판매자 부담</option>
+        <option value="buyer">구매자 부담</option>
+      </select>
+      <p class="muted" id="fee-fruits-payer-note">두 계산에 적용돼요. 구매자 부담이면 판매자 정산액에서 수수료가 빠지지 않아요.</p>
+    </div>
+    <section class="fee-target" aria-labelledby="fee-target-title">
+      <h3 id="fee-target-title">목표 정산액으로 판매가 계산</h3>
+      <div class="fee-target-field">
+        <label for="fee-target-price">받고 싶은 금액</label>
+        <div class="fee-input"><input id="fee-target-price" type="text" inputmode="numeric" placeholder="100,000" aria-describedby="fee-target-error"><span aria-hidden="true">원</span></div>
+        <p id="fee-target-error" class="fee-error" role="status"></p>
+      </div>
+      <div class="fees-grid">
+        <section class="fee-market" data-target-market="bunjang" aria-labelledby="target-bunjang-title">
+          <h3 id="target-bunjang-title">번개장터</h3>
+          <dl aria-live="polite">
+            <div class="fee-price"><dt>최소 판매가</dt><dd data-price>—</dd></div>
+            <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          </dl>
+        </section>
+        <section class="fee-market" data-target-market="joongna" aria-labelledby="target-joongna-title">
+          <h3 id="target-joongna-title">중고나라</h3>
+          <dl aria-live="polite">
+            <div class="fee-price"><dt>최소 판매가</dt><dd data-price>—</dd></div>
+            <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          </dl>
+        </section>
+        <section class="fee-market" data-target-market="fruits" aria-labelledby="target-fruits-title">
+          <h3 id="target-fruits-title">후루츠패밀리</h3>
+          <dl aria-live="polite">
+            <div class="fee-price"><dt>최소 판매가</dt><dd data-price>—</dd></div>
+            <div><dt>거래 수수료</dt><dd data-fee>—</dd></div>
+          </dl>
+        </section>
+        <section class="fee-market" data-target-market="daangn" aria-labelledby="target-daangn-title">
+          <h3 id="target-daangn-title">당근</h3>
+          <dl aria-live="polite">
+            <div class="fee-price"><dt>최소 판매가</dt><dd data-price>—</dd></div>
+            <div><dt>판매 수수료</dt><dd data-fee>—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+    <p class="fee-note muted">배송비 0원 기준으로 수수료를 원 단위로 반올림해요. 후루츠는 실제 거래에 배송비가 있으면 수수료 계산에 포함해요.</p>
+    <div class="fee-sources"><a href="https://help.bunjang.co.kr/faq/3/628" target="_blank" rel="noopener noreferrer">번개장터 수수료 안내</a><a href="https://web.joongna.com/cs-center/faq/273" target="_blank" rel="noopener noreferrer">중고나라 수수료 안내</a><a href="https://intercom.help/fruits-family-co/ko/articles/3598730" target="_blank" rel="noopener noreferrer">후루츠 수수료 안내</a><a href="https://link.daangnpay.com/escrow/about" target="_blank" rel="noopener noreferrer">당근 수수료 안내</a></div>
+  </section>
+  <details class="card setup" id="setup">
+    <summary><strong>아이패드 Safari에서 자동 입력 설정</strong></summary>
+    <ol>
+      <li>Safari에서 이 페이지를 즐겨찾기하고 이름을 <strong>마켓 자동 입력</strong>으로 저장하세요.</li>
+      <li>팝업 디자인과 최신 자동 입력 개선을 적용하려면 기존 북마크 주소를 다시 바꿔 주세요. 아래의 <strong>북마크 코드 복사</strong>를 누르세요. Safari에서 즐겨찾기를 편집하고 주소 전체를 복사한 코드로 바꾸세요.</li>
+      <li>상품의 <strong>상품 코드 복사</strong>를 누른 뒤 번개장터·중고나라·후루츠의 판매 양식을 Safari에서 여세요. 가격이 다르면 마켓 이름이 붙은 코드를 골라 주세요.</li>
+      <li>로그인한 판매 양식에서 방금 만든 북마크를 실행하고, 상품 코드를 붙여넣은 뒤 <strong>판매 양식에 입력</strong>을 누르세요.</li>
+      <li>사진과 카테고리 등 필수 항목을 확인하고 사이트의 등록 버튼을 누르세요.</li>
+    </ol>
+    <p class="muted">후루츠 웹 업로드 권한이 있으면 <strong>후루츠 등록용</strong>에서 상품 코드를 복사해 웹 양식에 입력하세요. 당근은 <strong>당근 앱 등록용</strong>에서 각 항목을 복사하세요.</p>
+    <button id="copy-script" class="primary">북마크 코드 복사</button>
+    <span id="setup-status" role="status"></span>
+  </details>
+</main>
+<dialog id="discount-dialog"><h2>가격 인하 확인</h2><div id="discount-preview"></div><p>상품 코드와 목록 가격에 반영돼요. 등록된 판매글은 직접 수정해 주세요.</p><div class="actions"><button id="confirm-discount" class="primary">인하 적용</button><form method="dialog"><button class="soft">취소</button></form></div></dialog>
+<dialog id="copy-fallback"><form method="dialog"><h2>텍스트 복사</h2><textarea aria-label="복사할 텍스트" rows="7" readonly></textarea><button class="soft">닫기</button></form></dialog>
+<footer><span class="footer-brand">DEVELXP</span><span>PRIVATE DESK / PERSONAL USE</span><span>상품과 판매 상태는 이 브라우저에 저장돼요</span></footer>
+</body>
+</html>
