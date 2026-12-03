@@ -1,4 +1,4 @@
-# DEVELXP / Private Desk
+# Seller’s Page / Private Desk
 
 Personal fashion resale workspace. Minimal monochrome UI; Korean task labels.
 
